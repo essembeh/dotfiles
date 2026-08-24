@@ -16,6 +16,7 @@ declare -A LINKS=(
 	["tmux/tmux.conf"]=".tmux.conf"
 	["vim/vimrc"]=".vimrc"
 	["git/gitconfig"]=".gitconfig"
+	["starship/starship.toml"]=".config/starship.toml"
 )
 
 link_one() {
@@ -49,6 +50,7 @@ link_one() {
 		mv "$dst" "$bak"
 	fi
 
+	mkdir -p "$(dirname "$dst")"
 	ln -s "$src" "$dst"
 	echo "[LINK] $dst -> $src"
 }
