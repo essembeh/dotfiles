@@ -17,6 +17,7 @@ declare -A LINKS=(
 	["vim/vimrc"]=".vimrc"
 	["git/gitconfig"]=".gitconfig"
 	["starship/starship.toml"]=".config/starship.toml"
+	["herdr/config.toml"]=".config/herdr/config.toml"
 )
 
 link_one() {

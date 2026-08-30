@@ -52,6 +52,7 @@ setopt extended_glob
 setopt glob_dots
 
 # Aliases
+alias cc="claude --resume"
 alias df="pydf"
 alias du="du -hs"
 alias g="git"

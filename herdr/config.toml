@@ -1,0 +1,24 @@
+# herdr configuration — https://herdr.dev
+# See `herdr --default-config` for all available options.
+
+[keys]
+# Prefix en Ctrl-A, comme ma config tmux (screen-like).
+# Libère Ctrl-B (prefix herdr par défaut) → pas de conflit avec tmux imbriqué.
+prefix = "ctrl+a"
+
+# Chords Ctrl-maintenu (C-a C-x) pour coller à ma mémoire tmux : le Ctrl reste
+# enfoncé après le prefix. Chaque ligne REMPLACE le défaut herdr indiqué.
+new_tab          = "prefix+ctrl+c"   # défaut herdr: prefix+c
+next_tab         = "prefix+ctrl+n"   # défaut herdr: prefix+n
+previous_tab     = "prefix+ctrl+p"   # défaut herdr: prefix+p
+split_vertical   = "prefix+ctrl+v"   # défaut herdr: prefix+v
+split_horizontal = "prefix+ctrl+h"   # défaut herdr: prefix+minus — voir note ctrl+h
+
+# Itérer sur la file d'agents (triée par attention via ui.agent_panel_sort).
+# défaut herdr: previous/next_agent non mappés.
+previous_agent = "prefix+up"    # agent précédent
+next_agent     = "prefix+down"  # agent suivant
+
+[ui]
+# Panneau d'agents trié par file d'attention plutôt que par space.
+agent_panel_sort = "priority"
