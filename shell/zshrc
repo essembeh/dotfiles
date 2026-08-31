@@ -60,6 +60,23 @@ alias kk="k9s"
 alias ll="ls -hl --color"
 alias ssh-noStrictHostKeyChecking="ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
 alias tt="if tmux list-sessions 2>/dev/null; then tmux a; else tmux; fi"
+
+# tig au bon endroit selon l'environnement :
+#   herdr -> nouveau pane à droite (focus + zoom), exec tig => le pane se ferme à la sortie
+#   tmux  -> nouveau window dédié => se ferme à la sortie de tig
+#   sinon -> tig dans le shell courant
+gg() {
+  if [ "${HERDR_ENV:-}" = 1 ]; then
+    local pane
+    pane=$(herdr pane split --current --direction right --cwd "$PWD" --focus | jq -r '.result.pane.pane_id') \
+      && herdr pane run "$pane" "exec tig ${(j: :)@}" \
+      && herdr pane zoom "$pane" --on >/dev/null
+  elif [ -n "${TMUX:-}" ]; then
+    tmux new-window "tig ${(j: :)@}"
+  else
+    command tig "$@"
+  fi
+}
 alias yt-dlp-mp4="yt-dlp -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'"
 
 # Raid status
