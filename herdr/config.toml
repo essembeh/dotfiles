@@ -1,3 +1,4 @@
+onboarding = false
 # herdr configuration — https://herdr.dev
 # See `herdr --default-config` for all available options.
 
@@ -22,3 +23,6 @@ next_agent     = "prefix+down"  # agent suivant
 [ui]
 # Panneau d'agents trié par file d'attention plutôt que par space.
 agent_panel_sort = "priority"
+# Pas de popup "nom du tab" à la création : tab créé direct avec un nom généré.
+prompt_new_tab_name = false
+
