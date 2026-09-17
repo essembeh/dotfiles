@@ -20,6 +20,37 @@ split_horizontal = "prefix+ctrl+h"   # défaut herdr: prefix+minus — voir note
 previous_agent = "prefix+up"    # agent précédent
 next_agent     = "prefix+down"  # agent suivant
 
+# Ctrl-T (direct, sans prefix) -> tig en popup modal, fermé à la sortie de tig.
+# Équivalent de ma fonction `gg` (shell/zshrc), mais sans passer par le shell :
+# le popup ne touche pas au layout du tab (vs split + zoom).
+# Le cwd est hérité du pane source (ui/new_cwd = "follow" par défaut).
+# Ctrl-T est libre côté Claude Code et côté herdr.
+[[keys.command]]
+key = "ctrl+t"
+type = "popup"
+command = "tig"
+width = "95%"
+height = "95%"
+
+# Ctrl-K (direct) -> k9s en popup modal, fermé à la sortie de k9s.
+# ⚠ Ctrl-K est capté par herdr dans tous les panes : il ne remonte plus à
+# readline/zsh/Claude Code (kill-line).
+[[keys.command]]
+key = "ctrl+k"
+type = "popup"
+command = "k9s"
+width = "95%"
+height = "95%"
+
+# Ctrl-S (direct) -> shell jetable en popup, fermé à la sortie (exit / Ctrl-D).
+# Bonus : herdr mange la touche avant le pty, donc plus de XOFF (gel du terminal).
+[[keys.command]]
+key = "ctrl+s"
+type = "popup"
+command = "zsh"
+width = "90%"
+height = "90%"
+
 [ui]
 # Panneau d'agents trié par file d'attention plutôt que par space.
 agent_panel_sort = "priority"
