@@ -18,6 +18,7 @@ declare -A LINKS=(
 	["git/gitconfig"]=".gitconfig"
 	["starship/starship.toml"]=".config/starship.toml"
 	["herdr/config.toml"]=".config/herdr/config.toml"
+	["uv/uv.toml"]=".config/uv/uv.toml"
 )
 
 link_one() {

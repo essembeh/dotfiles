@@ -1,0 +1,11 @@
+# Always use uv's own Python builds, never the one from the system.
+#
+# On NixOS the system python's ELF interpreter lives in the store, so it never goes
+# through nix-ld. Any wheel with a compiled extension then fails to dlopen its C
+# libraries — greenlet (SQLAlchemy async) not finding libstdc++.so.6, for instance.
+# uv's managed pythons are python-build-standalone builds: their interpreter is
+# /lib64/ld-linux-x86-64.so.2, which nix-ld resolves, so those libraries are found.
+#
+# Note this is orthogonal to pinning a version: requires-python still decides which
+# 3.x is used, this only decides where the interpreter comes from.
+python-preference = "only-managed"
