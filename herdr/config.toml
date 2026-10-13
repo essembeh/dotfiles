@@ -20,32 +20,33 @@ split_horizontal = "prefix+ctrl+h"   # défaut herdr: prefix+minus — voir note
 previous_agent = "prefix+up"    # agent précédent
 next_agent     = "prefix+down"  # agent suivant
 
-# Ctrl-T (direct, sans prefix) -> tig en popup modal, fermé à la sortie de tig.
+# Popups derrière le prefix (C-a C-x) : en direct, herdr mangeait la touche dans
+# tous les panes (Ctrl-S = stash Claude Code, Ctrl-K = kill-line, Ctrl-T = fzf).
+
+# C-a C-g -> tig en popup modal, fermé à la sortie de tig.
 # Équivalent de ma fonction `gg` (shell/zshrc), mais sans passer par le shell :
 # le popup ne touche pas au layout du tab (vs split + zoom).
 # Le cwd est hérité du pane source (ui/new_cwd = "follow" par défaut).
-# Ctrl-T est libre côté Claude Code et côté herdr.
 [[keys.command]]
-key = "ctrl+t"
+key = "prefix+ctrl+g"
 type = "popup"
 command = "tig"
 width = "95%"
 height = "95%"
 
-# Ctrl-K (direct) -> k9s en popup modal, fermé à la sortie de k9s.
-# ⚠ Ctrl-K est capté par herdr dans tous les panes : il ne remonte plus à
-# readline/zsh/Claude Code (kill-line).
+# C-a C-k -> k9s en popup modal, fermé à la sortie de k9s.
+# Distinct de prefix+k (focus_pane_up).
 [[keys.command]]
-key = "ctrl+k"
+key = "prefix+ctrl+k"
 type = "popup"
 command = "k9s"
 width = "95%"
 height = "95%"
 
-# Ctrl-S (direct) -> shell jetable en popup, fermé à la sortie (exit / Ctrl-D).
-# Bonus : herdr mange la touche avant le pty, donc plus de XOFF (gel du terminal).
+# C-a C-s -> shell jetable en popup, fermé à la sortie (exit / Ctrl-D).
+# Distinct de prefix+s (settings).
 [[keys.command]]
-key = "ctrl+s"
+key = "prefix+ctrl+s"
 type = "popup"
 command = "zsh"
 width = "90%"
