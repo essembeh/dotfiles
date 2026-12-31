@@ -1,0 +1,9 @@
+theme = Builtin Tango Dark
+bold-is-bright = true
+font-family = Adwaita Mono
+font-size = 11
+
+# Default window size, in cells
+window-width = 160
+window-height = 42
+
